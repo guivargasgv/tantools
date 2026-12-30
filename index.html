@@ -406,6 +406,12 @@ if (!calmo && matchMedia('(hover:hover)').matches) {
   $('pb').addEventListener('pointerleave', () => { mesa.style.setProperty('--ry', '0deg'); mesa.style.setProperty('--rx', '0deg'); });
 }
 if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) $('insta').hidden = false;
+/* No Android, abre o perfil direto no Instagram oficial: a página do Instagram oferece o Lite. Sem o aplicativo, abre a página normal.
+   Dentro do Instagram ou do Facebook fica o link comum. */
+else if (/Android/.test(navigator.userAgent)) document.querySelectorAll('a[href^="https://www.instagram.com/"]').forEach(a => {
+  const site = a.href; a.removeAttribute('target');
+  a.href = site.replace('https:', 'intent:') + '#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=' + encodeURIComponent(site) + ';end';
+});
 
 const aqui = ['localhost', '127.0.0.1', ''].includes(location.hostname);
 const NOMES = { mac: 'Mac', windows: 'Windows', android: 'Android' };
