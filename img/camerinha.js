@@ -9,10 +9,16 @@ const prata=(y0,y1)=>g(0,y0,0,y1,[0,'#ffffff'],[.3,'#dfe3ea'],[.62,'#a9b0bd'],[.
 c.save();c.translate(500,936);c.scale(.94,.94);c.translate(-500,-936);c.lineJoin=c.lineCap='round';
 c.fillStyle='#2b162633';c.beginPath();c.ellipse(500,936,210-pulo*.7,20-pulo*.06,0,0,7);c.fill();
 const muda=(x,y)=>{const s=sin(gira),o=cos(gira);return[cx+x*o-y*s,cy+x*s+y*o]};
-const tubo=(p,m,f,w=30)=>{for(const[cor,l]of[[T,w+L*1.6],['#4a2a47',w-4]]){c.beginPath();c.moveTo(...p);c.quadraticCurveTo(...m,...f);c.lineWidth=l;c.strokeStyle=cor;c.stroke()}};
-const perna=(lado,f)=>{const p=muda(lado*92,150);let px,py,r;if(pose){px=500+lado*(pulo>10?150:112);py=905-pulo*1.05;r=pulo>10?lado*.35:0}else{const s=sin(f),o=cos(f);px=500+lado*28+o*165;py=905-max(0,s)*150;r=max(0,s)*.75}
- tubo(p,[(p[0]+px)/2+(pose?lado*46:52),(p[1]+py)/2-10],[px,py-22]);
- c.save();c.translate(px,py);c.rotate(r);c.beginPath();c.moveTo(-40,-34);c.quadraticCurveTo(2,-48,22,-30);c.quadraticCurveTo(78,-26,80,10);c.lineTo(-42,10);c.closePath();c.fillStyle='#c4533f';c.fill();risca();rr(-48,6,134,20,9);c.fillStyle='#fff6e6';c.fill();risca(8);c.restore()};
+const tubo=(p,m,f,w=30,tinta='#4a2a47')=>{for(const[cor,l]of[[T,w+L*1.6],[tinta,w-4]]){c.beginPath();c.moveTo(...p);c.quadraticCurveTo(...m,...f);c.lineWidth=l;c.strokeStyle=cor;c.stroke()}};
+/* passada: o pé pousa na frente, desliza para trás no chão e volta pelo ar, com o joelho para a frente */
+const abre=pose?min(1,(n-49)/2,(72-n)/2):0;
+const perna=(lado,f)=>{const longe=lado<0&&!pose,p=muda(lado*(26+66*abre),150);let px,py,r,jx,jy;
+ if(pose){px=500+lado*(pulo>10?150:112);py=905-pulo*1.05;r=pulo>10?lado*.35:0;jx=(p[0]+px)/2+lado*46;jy=(p[1]+py)/2-10}
+ else{const u=((f/PI/2)%1+1)%1,PASSO=150,meio=500+lado*8;
+  if(u<.5){const t=u*2;px=meio+PASSO*(1-2*t);py=905;r=t<.13?-.32:t>.72?(t-.72)*1.9:0;if(r>0)py-=r*42;jx=(p[0]+px)/2+20;jy=(p[1]+py)/2}
+  else{const t=u*2-1,e=t*t*(3-2*t);px=meio-PASSO+PASSO*2*e;py=905-sin(t*PI)*128-(1-t)*22;r=.85*(1-t)-.38*t;jx=(p[0]+px)/2+34+sin(t*PI)*78;jy=(p[1]+py)/2-sin(t*PI)*26}}
+ tubo(p,[jx,jy],[px-4,py-24],30,longe?'#36203a':'#4a2a47');
+ c.save();c.translate(px,py);c.rotate(r);c.beginPath();c.moveTo(-40,-34);c.quadraticCurveTo(2,-48,22,-30);c.quadraticCurveTo(78,-26,80,10);c.lineTo(-42,10);c.closePath();c.fillStyle=longe?'#96402f':'#c4533f';c.fill();risca();rr(-48,6,134,20,9);c.fillStyle=longe?'#d9cbb9':'#fff6e6';c.fill();risca(8);c.restore()};
 const luva=(x,y,r,aberta)=>{c.save();c.translate(x,y);c.rotate(r);c.fillStyle='#fff';if(aberta)for(const d of[-.75,-.2,.35]){c.save();c.rotate(d);rr(-12,-64,24,52,12);c.fill();risca(8);c.restore()}disco(0,0,33);c.fill();risca();if(!aberta){c.beginPath();c.arc(4,2,15,-.6,2);risca(6)}else{disco(0,2,26);c.fill()}c.restore()};
 const braco=(lado,f)=>{const p=muda(lado*272,40);if(pose&&k>.12){if(lado>0){const t=sin(n*1.3)*.16,m=muda(400,-150);tubo(p,muda(400,0),m,26);luva(...m,.3+t,true)}else{const m=muda(-330,-120);tubo(p,muda(-415,30),m,26);luva(...m,.2,false)}return}
  const o=cos(f),m=[p[0]+o*105+lado*24,p[1]+95-abs(o)*46];tubo(p,[p[0]+lado*46-o*36,p[1]+92],m,26);luva(...m,o*.5,false)};
