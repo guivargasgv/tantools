@@ -67,6 +67,7 @@ dl{margin:34px 0 0;display:grid;gap:22px}dt{font-weight:600;font-size:19px}dd{ma
 .painel{border-radius:16px;box-shadow:0 0 0 1px #ffffff1f,0 30px 70px #0008;width:min(100%,680px);justify-self:center}
 
 #pb p{font-size:19px;margin-top:16px}
+#animate{background:var(--ameixa)}#animate h2{margin:20px 0 16px}#animate p{font-size:19px;color:var(--suave);margin-bottom:26px}
 
 .sub{margin-top:14px;font-size:19px;color:var(--suave)}
 .cartoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px);margin-top:clamp(30px,4vw,48px)}
@@ -194,7 +195,7 @@ dialog[open]{animation:sobe .45s cubic-bezier(.2,.9,.3,1.1)}dialog[open]::backdr
   <img id="antes" src="img/antes.jpg" alt="A mesma foto antes da edição, escura e sem vida">
   <input id="regua" type="range" min="4" max="96" value="47" aria-label="Comparar antes e depois da edição">
   <div id="linha" aria-hidden="true"><i><svg width="26" height="18" fill="none" stroke="#2b1626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 2 9l6 6M18 3l6 6-6 6"/></svg></i><b>Antes</b><b>Depois</b></div>
-  <nav><a class="marca" href="#topo"><img src="img/icone.png" width="44" height="44" alt="">TanTools</a><a class="some" href="#programa">O programa</a><a class="some" href="#celular">No celular</a><a class="some" href="#duvidas">Dúvidas</a><a class="ir-baixar" href="#baixar">Baixar</a></nav>
+  <nav><a class="marca" href="#topo"><img src="img/icone.png" width="44" height="44" alt="">TanTools</a><a class="some" href="#programa">O programa</a><a class="some" href="#celular">No celular</a><a class="some" href="#duvidas">Dúvidas</a><a href="animate.html">Animate</a><a class="ir-baixar" href="#baixar">Baixar</a></nav>
   <div id="frase">
     <h1>Do ensaio à entrega, de graça</h1>
     <p>O TanTools separa as melhores fotos, edita e exporta. Funciona no Mac, no Windows e no celular Android, e a edição nunca altera as suas originais.</p>
@@ -267,8 +268,18 @@ dialog[open]{animation:sobe .45s cubic-bezier(.2,.9,.3,1.1)}dialog[open]::backdr
   <p data-surge style="--d:1">O TanTools funciona sem internet, sem conta e sem assinatura. As edições ficam guardadas à parte: a original continua intacta, e dá para voltar atrás quando quiser.</p>
 </div></section>
 
+<section id="animate" class="faixa"><div class="dentro par">
+  <div>
+    <img src="img/icone-animate.png" width="76" height="76" loading="lazy" alt="" data-surge>
+    <h2 data-surge>Novo: faça o seu filme com o TanTools Animate</h2>
+    <p data-surge>Animação 2D, stop motion com a webcam e edição com música, em um programa só. Para Mac, com teste grátis por 5 dias.</p>
+    <a class="bt" href="animate.html" data-surge>Conhecer e baixar</a>
+  </div>
+  <a href="animate.html" aria-label="Conhecer o TanTools Animate"><img class="painel" src="img/an-mover.jpg" width="1440" height="810" loading="lazy" alt="Um personagem animado correndo ao pôr do sol na tela do TanTools Animate"></a>
+</div></section>
+
 <section id="baixar" class="faixa"><div class="dentro">
-  <h2 data-surge>Escolha onde usar</h2>
+  <h2 data-surge>Escolha onde usar o TanTools</h2>
   <p class="sub" data-surge>Gratuito nos três. Baixe, siga os passos e pronto.</p>
   <div class="cartoes">
     <div class="cartao" data-surge style="--d:0">
@@ -311,7 +322,7 @@ dialog[open]{animation:sobe .45s cubic-bezier(.2,.9,.3,1.1)}dialog[open]::backdr
 
 <section id="duvidas" class="faixa"><div class="dentro">
   <h2 data-surge>Dúvidas</h2>
-  <details open><summary>É gratuito mesmo?</summary><p>Sim, nas três versões, sem mensalidade. Quem quiser apoiar pode fazer um Pix de qualquer valor.</p></details>
+  <details open><summary>É gratuito mesmo?</summary><p>Sim, o TanTools para fotos é gratuito nas três versões, sem mensalidade. O TanTools Animate é outro programa, com teste grátis de 5 dias. Quem quiser apoiar pode fazer um Pix de qualquer valor.</p></details>
   <details><summary>O celular faz tudo o que o Mac faz?</summary><p>Não. No Android dá para separar as fotos, ajustar luz e cor, usar presets, suavizar o rosto, recortar e reduzir o tamanho. Curvas, máscaras, limpeza de manchas, tirar o fundo, logo e projetos ficam no computador.</p></details>
   <details><summary>O Windows faz tudo o que o Mac faz?</summary><p>Quase tudo. Só no Mac dá para salvar em HEIC e trocar o idioma. No Windows, remover o fundo e selecionar pessoas pode levar de alguns segundos a cerca de 1 minuto por foto, conforme o computador.</p></details>
   <details><summary>O Windows pediu o Microsoft Visual C++. E agora?</summary><p>É uma peça gratuita da Microsoft, usada para reconhecer rostos e pessoas. <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Baixe no site da Microsoft</a>, instale e abra o TanTools de novo.</p></details>
