@@ -80,7 +80,7 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
 <section id="programa" class="faixa"><div class="dentro">
   <h2>Do primeiro risco ao filme pronto</h2>
   <div id="cenas"><button data-cena="desenhar" aria-pressed="true">Desenhar<i></i></button><button data-cena="mover" aria-pressed="false">Dar movimento<i></i></button><button data-cena="texto" aria-pressed="false">Animar texto<i></i></button><button data-cena="stop" aria-pressed="false">Stop motion<i></i></button><button data-cena="editar" aria-pressed="false">Editar e exportar<i></i></button><button id="pausa">Pausar</button></div>
-  <video id="video" width="1440" height="810" muted playsinline preload="none" poster="img/an-desenhar.jpg" aria-label="Um personagem sendo desenhado quadro a quadro"></video>
+  <video id="video" width="1440" height="810" muted playsinline preload="none" poster="img/an-desenhar.jpg?v=2" aria-label="Uma camerinha sendo desenhada quadro a quadro"></video>
   <div class="tres">
     <div><h3>Animação 2D</h3><p>Desenhe quadro a quadro, vendo o desenho anterior por baixo. São vários pincéis, e a caneta da mesa digitalizadora responde à pressão. Ou marque dois pontos e deixe o programa fazer o movimento.</p></div>
     <div><h3>Stop motion</h3><p>Ligue a webcam, tire uma foto, mexa um pouquinho no boneco e tire outra. A foto anterior aparece transparente na tela, para você acertar a próxima pose.</p></div>
@@ -95,7 +95,7 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
   <div class="par" role="tabpanel" id="p-navegador" aria-labelledby="aba-navegador">
     <div>
       <a class="bt" href="animar.html">Abrir no navegador</a>
-      <p class="nota">Versão 03. Funciona em qualquer computador com Chrome, Edge ou Safari atualizado. Nada para instalar.</p>
+      <p class="nota">Versão 04. Funciona em qualquer computador com Chrome, Edge ou Safari atualizado. Nada para instalar.</p>
     </div>
       <ol>
         <li><strong>Clique em Abrir no navegador</strong>O programa abre na hora, pronto para desenhar.</li>
@@ -106,7 +106,7 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
   <div class="par" role="tabpanel" id="p-mac" aria-labelledby="aba-mac" hidden>
     <div>
       <a class="bt" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.dmg">Baixar para Mac</a>
-      <p class="nota">Versão 03, 5 MB. Chip Apple ou Intel, com macOS 14 ou mais novo.</p>
+      <p class="nota">Versão 04, 5 MB. Chip Apple ou Intel, com macOS 14 ou mais novo.</p>
     </div>
       <ol>
         <li><strong>Abra o arquivo baixado</strong>Arraste o TanTools Animate para a pasta Aplicativos.</li>
@@ -117,7 +117,7 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
   <div class="par" role="tabpanel" id="p-windows" aria-labelledby="aba-windows" hidden>
     <div>
       <a class="bt" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.exe">Baixar para Windows</a>
-      <p class="nota">Versão 04, 2 MB. Para Windows 10 e Windows 11, de 64 bits. Se algo falhar, conte para <a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a>.</p>
+      <p class="nota">Versão 05, 2 MB. Para Windows 10 e Windows 11, de 64 bits. Se algo falhar, conte para <a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a>.</p>
     </div>
       <ol>
         <li><strong>Abra o arquivo baixado</strong>Dê dois cliques nele.</li>
@@ -137,7 +137,7 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
   <details><summary>Navegador ou programa instalado?</summary><p>As ferramentas são as mesmas. O instalado funciona sem internet e lê a força da caneta da sua mesa digitalizadora. O do navegador abre na hora, em qualquer computador.</p></details>
 </div></section>
 </main>
-<footer><div class="dentro"><img src="img/estudio-tanto.png" alt="Estúdio Tanto"><span>Criado por Guilherme Vargas, desenvolvido com Claude Code. As telas são do programa; o boneco de massinha foi feito por computador.</span><div class="redes"><a href="https://www.instagram.com/estudiotanto/" target="_blank" rel="noopener">@estudiotanto</a><a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a></div></div></footer>
+<footer><div class="dentro"><img src="img/estudio-tanto.png" alt="Estúdio Tanto"><span>Criado por Guilherme Vargas, desenvolvido com Claude Code. As telas são do programa; a camerinha de massinha foi feita por computador.</span><div class="redes"><a href="https://www.instagram.com/estudiotanto/" target="_blank" rel="noopener">@estudiotanto</a><a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a></div></div></footer>
 <script src="img/camerinha.js?v=2"></script>
 <script>
 {
@@ -148,10 +148,10 @@ const pinta=()=>{x.clearRect(0,0,1000,1000);Camerinha.pinta(x,h,olha)};pinta();
 new IntersectionObserver(([e])=>ver=e.isIntersecting).observe($('heroi'));
 if(!calmo)setInterval(()=>{if(ver&&!document.hidden){h++;pinta()}},84);
 /* o programa funcionando: uma cena puxa a outra */
-const DIZ={desenhar:'Um personagem sendo desenhado quadro a quadro',mover:'O personagem pulando por um caminho marcado com três pontos',texto:'Um título entrando na cena',stop:'Um boneco de massinha sendo fotografado pose a pose',editar:'Corte, música e exportação na linha do tempo'};
+const DIZ={desenhar:'Uma camerinha sendo desenhada quadro a quadro',mover:'A camerinha pulando por um caminho marcado com três pontos',texto:'Um título entrando na cena',stop:'Uma camerinha de massinha sendo fotografada pose a pose',editar:'Corte, música e exportação na linha do tempo'};
 const v=$('video'),cs=[...document.querySelectorAll('[data-cena]')],pausa=$('pausa');let n=0,parado=calmo,vis=false;
 const toca=()=>{if(vis&&!parado)v.play().catch(()=>{});else v.pause();pausa.textContent=parado?'Tocar':'Pausar'};
-const cena=i=>{n=i%cs.length;const c=cs[n].dataset.cena;cs.forEach((b,j)=>{b.setAttribute('aria-pressed',j===n);b.lastChild.style.transform=''});v.poster=`img/an-${c}.jpg`;v.src=`img/an-${c}.mp4`;v.setAttribute('aria-label',DIZ[c]);toca()};
+const cena=i=>{n=i%cs.length;const c=cs[n].dataset.cena;cs.forEach((b,j)=>{b.setAttribute('aria-pressed',j===n);b.lastChild.style.transform=''});v.poster=`img/an-${c}.jpg?v=2`;v.src=`img/an-${c}.mp4?v=2`;v.setAttribute('aria-label',DIZ[c]);toca()};
 cs.forEach((b,i)=>b.onclick=()=>{parado=false;cena(i)});pausa.onclick=()=>{parado=!parado;toca()};
 v.onended=()=>cena(n+1);v.ontimeupdate=()=>{if(v.duration)cs[n].lastChild.style.transform=`scaleX(${v.currentTime/v.duration})`};
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!v.src)cena(0);else toca()},{threshold:.25}).observe(v);
