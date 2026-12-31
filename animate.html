@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TanTools Animate: animação 2D e stop motion no Mac</title>
-<meta name="description" content="Desenhe quadro a quadro, faça stop motion com a webcam, corte, ponha música e exporte. Teste grátis por 5 dias no Mac.">
+<title>TanTools Animate: animação 2D e stop motion para Mac e Windows</title>
+<meta name="description" content="Desenhe quadro a quadro, faça stop motion com a webcam, corte, ponha música e exporte. Teste grátis por 5 dias no Mac e no Windows 11.">
 <meta property="og:title" content="TanTools Animate: faça o seu filme">
-<meta property="og:description" content="Animação 2D, stop motion e edição no mesmo programa. Teste grátis por 5 dias no Mac.">
+<meta property="og:description" content="Animação 2D, stop motion e edição no mesmo programa. Teste grátis por 5 dias no Mac e no Windows 11.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://guivargasgv.github.io/tantools/animate.html">
-<meta property="og:image" content="https://guivargasgv.github.io/tantools/img/capa-animate.jpg">
+<meta property="og:image" content="https://guivargasgv.github.io/tantools/img/capa-animate-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Um personagem laranja corre ao pôr do sol, ao lado do nome TanTools Animate">
@@ -53,6 +53,7 @@ nav .marca{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 2
 
 #baixar{background:var(--ameixa)}.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:start}
 #baixar .suave{margin:16px 0 26px;font-size:19px}.nota{font-size:15px;color:var(--suave);margin-top:14px}
+#baixar .par{margin-top:clamp(30px,4vw,48px)}#baixar h3{margin-bottom:16px}#baixar ol{margin-top:30px}#celular{margin-bottom:10px}
 #aviso{background:#ffe6d6;color:var(--escuro);border-radius:12px;padding:12px 16px;margin-bottom:18px}[hidden]{display:none!important}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:22px}ol li{counter-increment:n;padding-left:56px;position:relative;color:var(--suave)}ol strong{color:var(--texto);display:block}
 ol li::before{content:counter(n);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--sol);color:var(--escuro);font-weight:600;display:grid;place-items:center}
@@ -72,7 +73,7 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
     <h1>Faça o seu filme</h1>
     <p>Animação 2D, stop motion e edição com música, tudo no mesmo programa.</p>
     <a class="bt" href="#baixar">Testar grátis por 5 dias</a>
-    <p class="obs">Para Mac com macOS 14 ou mais novo.</p>
+    <p class="obs">Para Mac e Windows 11.</p>
   </div></div>
 </header>
 <main>
@@ -86,31 +87,41 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
     <div><h3>Edição</h3><p>Corte as cenas, coloque a sua música ou grave a sua voz. Depois exporte em MP4, GIF ou imagens PNG.</p></div>
   </div>
 </div></section>
-<section id="baixar" class="faixa"><div class="dentro par">
-  <div>
-    <h2>Teste grátis por 5 dias</h2>
-    <p class="suave">Todas as ferramentas liberadas, sem cadastro e sem cartão. Os 5 dias contam a partir da instalação.</p>
-    <p id="aviso" hidden></p>
-    <a class="bt" id="baixa" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.dmg">Baixar para Mac</a>
-    <button class="bt" id="manda" hidden>Enviar o link para o Mac</button>
-    <p class="nota">Versão 02, 5 MB. Mac com chip Apple ou Intel e macOS 14 ou mais novo.</p>
-    <p class="nota">Depois dos 5 dias, o programa deixa de abrir. Exporte os seus filmes antes disso.</p>
+<section id="baixar" class="faixa"><div class="dentro">
+  <h2>Teste grátis por 5 dias</h2>
+  <p class="suave">Todas as ferramentas liberadas, sem cadastro e sem cartão. Os 5 dias contam a partir da instalação. Depois, o programa deixa de abrir: exporte os seus filmes antes disso.</p>
+  <div id="celular" hidden><p id="aviso">O programa é para computador. Mande o link para você mesmo e abra no Mac ou no Windows.</p><button class="bt" id="manda">Enviar o link para o computador</button></div>
+  <div class="par">
+    <div>
+      <h3>Mac</h3>
+      <a class="bt" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.dmg">Baixar para Mac</a>
+      <p class="nota">Versão 02, 5 MB. Chip Apple ou Intel, com macOS 14 ou mais novo.</p>
+      <ol>
+        <li><strong>Abra o arquivo baixado</strong>Arraste o TanTools Animate para a pasta Aplicativos.</li>
+        <li><strong>Abra o programa uma vez</strong>O Mac avisa que não conhece o desenvolvedor. Feche o aviso.</li>
+        <li><strong>Libere nos Ajustes</strong>Em Privacidade e Segurança, desça a página e clique em Abrir Mesmo Assim. É só na primeira vez.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Windows 11</h3>
+      <a class="bt" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.exe">Baixar para Windows 11</a>
+      <p class="nota">Versão 02, 2 MB. Windows 11 de 64 bits. É a primeira versão para Windows: se algo falhar, conte para <a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a>.</p>
+      <ol>
+        <li><strong>Abra o arquivo baixado</strong>Dê dois cliques nele.</li>
+        <li><strong>Se aparecer um aviso azul</strong>Clique em Mais informações e em Executar assim mesmo.</li>
+        <li><strong>Clique em Instalar</strong>Não pede senha de administrador.</li>
+      </ol>
+    </div>
   </div>
-  <ol>
-    <li><strong>Abra o arquivo baixado</strong>Arraste o TanTools Animate para a pasta Aplicativos.</li>
-    <li><strong>Abra o programa uma vez</strong>O Mac avisa que não conhece o desenvolvedor. Feche o aviso.</li>
-    <li><strong>Libere nos Ajustes</strong>Em Privacidade e Segurança, desça a página e clique em Abrir Mesmo Assim. É só na primeira vez.</li>
-    <li><strong>Permita a câmera, se for usar</strong>O Mac só pergunta quando você liga a webcam no stop motion.</li>
-  </ol>
 </div></section>
 <section id="duvidas" class="faixa"><div class="dentro">
   <h2>Dúvidas</h2>
-  <details open><summary>O que acontece depois dos 5 dias?</summary><p>O programa mostra um aviso e deixa de abrir. Os filmes que você exportou são seus, e os projetos continuam guardados no seu Mac. A versão completa será paga.</p></details>
+  <details open><summary>O que acontece depois dos 5 dias?</summary><p>O programa mostra um aviso e deixa de abrir. Os filmes que você exportou são seus, e os projetos continuam guardados no seu computador. A versão completa será paga.</p></details>
   <details><summary>Preciso saber desenhar?</summary><p>Não. Dá para animar formas, textos e imagens suas, ou fazer stop motion com brinquedos e massinha.</p></details>
-  <details><summary>Qual câmera serve para o stop motion?</summary><p>A webcam do Mac ou uma câmera USB que o Mac reconheça como webcam. O iPhone também aparece na lista quando está perto do Mac, com a mesma conta da Apple.</p></details>
-  <details><summary>As minhas fotos e filmes vão para a internet?</summary><p>Não. O programa funciona sem internet e tudo fica no seu Mac.</p></details>
-  <details><summary>Por que aparece um aviso na primeira vez?</summary><p>Porque o programa ainda não tem o registro pago da Apple. Seguindo os passos da instalação, ele abre normalmente.</p></details>
-  <details><summary>Tem para Windows, celular ou iPad?</summary><p>Por enquanto, só para Mac.</p></details>
+  <details><summary>Qual câmera serve para o stop motion?</summary><p>A webcam do computador ou uma câmera USB reconhecida como webcam. No Mac, o iPhone também aparece na lista quando está por perto, com a mesma conta da Apple.</p></details>
+  <details><summary>As minhas fotos e filmes vão para a internet?</summary><p>Não. O programa funciona sem internet e tudo fica no seu computador.</p></details>
+  <details><summary>Por que aparece um aviso na primeira vez?</summary><p>Porque o programa ainda não tem o registro pago da Apple e da Microsoft. Seguindo os passos da instalação, ele abre normalmente.</p></details>
+  <details><summary>Tem para celular ou iPad?</summary><p>Ainda não. Por enquanto, só para Mac e Windows 11.</p></details>
 </div></section>
 </main>
 <footer><div class="dentro"><img src="img/estudio-tanto.png" alt="Estúdio Tanto"><span>Criado por Guilherme Vargas, desenvolvido com Claude Code. As telas são do programa; o boneco de massinha foi feito por computador.</span><div class="redes"><a href="https://www.instagram.com/estudiotanto/" target="_blank" rel="noopener">@estudiotanto</a><a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a></div></div></footer>
@@ -131,13 +142,11 @@ const cena=i=>{n=i%cs.length;const c=cs[n].dataset.cena;cs.forEach((b,j)=>{b.set
 cs.forEach((b,i)=>b.onclick=()=>{parado=false;cena(i)});pausa.onclick=()=>{parado=!parado;toca()};
 v.onended=()=>cena(n+1);v.ontimeupdate=()=>{if(v.duration)cs[n].lastChild.style.transform=`scaleX(${v.currentTime/v.duration})`};
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!v.src)cena(0);else toca()},{threshold:.25}).observe(v);
-/* o instalador só serve no Mac: no celular, o botão manda o link */
-const ua=navigator.userAgent,cel=/Android|iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),av=$('aviso');
-if(cel){$('baixa').hidden=true;$('manda').hidden=false;av.hidden=false;av.textContent='O programa é para Mac. Mande o link para você mesmo e abra no computador.'}
-else if(!/Macintosh/.test(ua)){av.hidden=false;av.textContent='Este programa só funciona no Mac. No Windows, o arquivo não abre.'}
+/* no celular, em vez de baixar, o botão manda o link */
+const ua=navigator.userAgent,av=$('aviso');if(/Android|iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){$('celular').hidden=false;document.querySelector('#baixar .par').hidden=true}
 $('manda').onclick=async()=>{const url='https://guivargasgv.github.io/tantools/animate.html';
   if(navigator.share)try{await navigator.share({title:'TanTools Animate',url});return}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);$('manda').textContent='Link copiado'}catch{av.textContent='Abra no Mac: guivargasgv.github.io/tantools/animate.html'}};
+  try{await navigator.clipboard.writeText(url);$('manda').textContent='Link copiado'}catch{av.textContent='Abra no computador: guivargasgv.github.io/tantools/animate.html'}};
 }
 </script>
 </body>
