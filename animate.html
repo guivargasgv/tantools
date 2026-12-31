@@ -44,7 +44,7 @@ nav .marca{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 2
 #topo .pad{padding:0 max(5vw,18px)}
 #frase h1{font-size:clamp(46px,7.6vw,104px);max-width:8ch}#frase p{font-size:clamp(18px,1.6vw,21px);font-weight:600;margin:20px 0 28px;max-width:32ch}
 #topo .bt{background:var(--escuro);color:#fff}#topo .bt:hover{background:#472442}
-.obs{font-size:15px!important;font-weight:600;margin:14px 0 0!important}
+.obs{max-width:none!important;font-size:15px!important;font-weight:600;margin:14px 0 0!important}
 
 #cenas{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}#cenas button{position:relative;overflow:hidden;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#ffffff14;color:var(--suave);font:600 16px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
 #cenas button:hover{background:#ffffff26}#cenas button[aria-pressed=true]{background:#ffffff2b;color:var(--texto)}#cenas i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--sol);transform:scaleX(0);transform-origin:left}
@@ -68,12 +68,12 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
 <nav><a class="marca" href="./"><img src="img/icone-animate.png" width="38" height="38" alt="TanTools, escolher programa"><span>TanTools</span></a><div class="troca" role="group" aria-label="Programas"><a href="./#topo">Fotos</a><a href="#topo" aria-current="page">Animate</a></div><a class="some" href="#programa">O programa</a><a class="some" href="#duvidas">Dúvidas</a><a class="ir" href="#baixar">Testar</a></nav>
 <header id="topo"><div id="sol"></div>
   <svg class="morros" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#e08468" d="M0 120C240 10 420 60 640 130s470 80 800-40v310H0z"/><path fill="#b65f6d" d="M0 210c200-70 380-60 620 0s520 60 820-30v220H0z"/><path fill="#5b3560" d="M0 318h1440v82H0z"/></svg>
-  <canvas id="heroi" width="1000" height="1000" role="img" aria-label="Um personagem laranja correndo"></canvas>
+  <canvas id="heroi" width="1000" height="1000" role="img" aria-label="Uma camerinha antiga, prateada, correndo e tirando fotos"></canvas>
   <div class="pad"><div id="frase">
     <h1>Faça o seu filme</h1>
     <p>Animação 2D, stop motion e edição com música, tudo no mesmo programa.</p>
     <a class="bt" href="#baixar">Testar grátis por 5 dias</a>
-    <p class="obs">Direto no navegador, no Mac ou no Windows 10 e 11.</p>
+    <p class="obs">Direto no navegador, no Mac ou no Windows&nbsp;10&nbsp;e&nbsp;11.</p>
   </div></div>
 </header>
 <main>
@@ -138,13 +138,13 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
 </div></section>
 </main>
 <footer><div class="dentro"><img src="img/estudio-tanto.png" alt="Estúdio Tanto"><span>Criado por Guilherme Vargas, desenvolvido com Claude Code. As telas são do programa; o boneco de massinha foi feito por computador.</span><div class="redes"><a href="https://www.instagram.com/estudiotanto/" target="_blank" rel="noopener">@estudiotanto</a><a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a></div></div></footer>
-<script src="img/boneco.js"></script>
+<script src="img/camerinha.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* personagem correndo, 12 desenhos por segundo, só enquanto aparece */
-const x=$('heroi').getContext('2d');let h=0,ver=true;
-const pinta=()=>{x.clearRect(0,0,1000,1000);Boneco.boneco(x,{...Boneco.passo(h/8,1),boca:.8,linha:7,x:500,y:930,s:2.1,sem:h%8})};pinta();
+/* a camerinha: 12 desenhos por segundo, só enquanto aparece; os olhos seguem o mouse */
+const x=$('heroi').getContext('2d');let h=0,ver=true;const olha={x:0,y:0};addEventListener('pointermove',e=>{const b=$('heroi').getBoundingClientRect(),l=v=>Math.max(-1,Math.min(1,v));olha.x=l((e.clientX-b.left-b.width/2)/400);olha.y=l((e.clientY-b.top-b.height/2)/300)},{passive:true});
+const pinta=()=>{x.clearRect(0,0,1000,1000);Camerinha.pinta(x,h,olha)};pinta();
 new IntersectionObserver(([e])=>ver=e.isIntersecting).observe($('heroi'));
 if(!calmo)setInterval(()=>{if(ver&&!document.hidden){h++;pinta()}},84);
 /* o programa funcionando: uma cena puxa a outra */
