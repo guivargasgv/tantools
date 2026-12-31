@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://guivargasgv.github.io/tantools/img/capa-animate-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Um personagem laranja corre ao pôr do sol, ao lado do nome TanTools Animate">
+<meta property="og:image:alt" content="Uma camerinha antiga, prateada, ao lado do nome TanTools Animate">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://guivargasgv.github.io/tantools/animate.html">
 <meta name="theme-color" content="#2a1740">
@@ -62,6 +62,16 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
 @media(max-width:820px){.tres,.par{grid-template-columns:minmax(0,1fr)}nav{gap:14px}nav .some{display:none}#frase{padding-top:96px}#sol{right:8%;top:51%}#heroi{width:min(74vw,320px);right:50%;transform:translateX(50%);bottom:1%}#topo svg.morros{height:34%}#topo{min-height:760px}#cenas button{padding:0 14px;font-size:15px}#video{border-radius:0;width:100vw;margin-inline:calc(max(5vw,18px)*-1);max-width:none}}
 @media(max-width:560px){#abas{display:flex}#abas button{flex:1;padding:0 6px;font-size:15px}nav .marca span{display:none}nav{gap:12px}nav .troca a{padding:6px 11px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* passos antes de liberar */
+dialog{border:0;border-radius:26px;padding:0;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 24px);background:#fff;color:#241a2c;color-scheme:light}dialog::backdrop{background:#120d18d9}
+#passos form{padding:26px 26px 24px;display:grid;gap:12px}#passos h2{font-size:27px;padding-right:44px}#passos p{font-size:16px;line-height:1.45;color:#5a4c62}
+#fecha{position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:12px;background:#f3eff5;color:#241a2c;font-size:24px;line-height:1;cursor:pointer}#fecha:hover{background:#e9e1ec}
+.passo{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:#f3eff5;color:#241a2c;text-decoration:none;line-height:1.25}a.passo:hover{background:#e9e1ec}
+.passo img{width:50px;height:50px;border-radius:50%;flex:none}.passo span{flex:1}.passo b{display:block;font-size:16px}.passo small{color:#5a4c62;font-size:14px}
+.passo em,.passo button{font:600 15px "Red Hat Text",system-ui,sans-serif;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border:0;border-radius:10px;background:#241a2c;color:#fff;cursor:pointer}.passo button:hover,a.passo:hover em{background:#b8432f}
+.passo.ok em,.passo.ok #copiar{background:#1c7a4c}#passoPix{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}#passoPix #qr{width:150px;height:150px;border-radius:8px;image-rendering:pixelated}#passoPix div{display:grid;gap:8px;justify-items:start}#passoPix #li{background:#fff;color:#241a2c;box-shadow:inset 0 0 0 1.5px #241a2c}#passoPix #li:hover{background:#e9e1ec}
+#passos .bt{width:100%;background:#241a2c;color:#fff}#passos .bt:hover{background:#472442}#passos .bt[aria-disabled=true]{background:#ece7ee;color:#5a4c62;cursor:default;transform:none}
+#passos :focus-visible{outline-color:#b8432f}@media(max-width:420px){#passoPix{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -94,18 +104,18 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
   <div id="abas" role="tablist" aria-label="Como usar"><button role="tab" id="aba-navegador" aria-controls="p-navegador" aria-selected="true">Navegador</button><button role="tab" id="aba-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">Mac</button><button role="tab" id="aba-windows" aria-controls="p-windows" aria-selected="false" tabindex="-1">Windows</button></div>
   <div class="par" role="tabpanel" id="p-navegador" aria-labelledby="aba-navegador">
     <div>
-      <a class="bt" href="animar.html">Abrir no navegador</a>
+      <a class="bt" data-libera="Abrir no navegador" href="animar.html">Abrir no navegador</a>
       <p class="nota">Versão 05. Funciona em qualquer computador com Chrome, Edge ou Safari atualizado. Nada para instalar.</p>
     </div>
       <ol>
-        <li><strong>Clique em Abrir no navegador</strong>O programa abre na hora, pronto para desenhar.</li>
+        <li><strong>Clique em Abrir no navegador</strong>Complete os três passos e o programa abre, pronto para desenhar.</li>
         <li><strong>Para o stop motion, permita a câmera</strong>O navegador pergunta uma vez. As fotos ficam no seu computador.</li>
         <li><strong>Salve o seu projeto</strong>Use Arquivo e Salvar. Limpar os dados do navegador apaga o que não foi salvo.</li>
       </ol>
   </div>
   <div class="par" role="tabpanel" id="p-mac" aria-labelledby="aba-mac" hidden>
     <div>
-      <a class="bt" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.dmg">Baixar para Mac</a>
+      <a class="bt" data-libera="Baixar para Mac" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.dmg">Baixar para Mac</a>
       <p class="nota">Versão 05, 5 MB. Chip Apple ou Intel, com macOS 14 ou mais novo.</p>
     </div>
       <ol>
@@ -116,7 +126,7 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
   </div>
   <div class="par" role="tabpanel" id="p-windows" aria-labelledby="aba-windows" hidden>
     <div>
-      <a class="bt" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.exe">Baixar para Windows</a>
+      <a class="bt" data-libera="Baixar para Windows" href="https://github.com/guivargasgv/tantools/releases/latest/download/TanTools-Animate.exe">Baixar para Windows</a>
       <p class="nota">Versão 06, 2 MB. Para Windows 10 e Windows 11, de 64 bits. Se algo falhar, conte para <a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a>.</p>
     </div>
       <ol>
@@ -138,6 +148,16 @@ footer{padding:44px max(5vw,18px);color:var(--suave);font-size:15px}footer .dent
 </div></section>
 </main>
 <footer><div class="dentro"><img src="img/estudio-tanto.png" alt="Estúdio Tanto"><span>Criado por Guilherme Vargas, desenvolvido com Claude Code. As telas são do programa; a camerinha de massinha foi feita por computador.</span><div class="redes"><a href="https://www.instagram.com/estudiotanto/" target="_blank" rel="noopener">@estudiotanto</a><a href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener">@guivargasgv</a></div></div></footer>
+<dialog id="passos" aria-labelledby="tPassos"><form method="dialog">
+  <button id="fecha" aria-label="Fechar">×</button>
+  <h2 id="tPassos">Três passos para liberar</h2>
+  <p>Siga os dois perfis e apoie o programa com um Pix de qualquer valor.</p>
+  <a class="passo" href="https://www.instagram.com/estudiotanto/" target="_blank" rel="noopener"><img src="img/perfil-estudio.jpg" width="50" height="50" alt=""><span><b>Estúdio Tanto</b><small>@estudiotanto</small></span><em>Seguir</em></a>
+  <a class="passo" href="https://www.instagram.com/guivargasgv/" target="_blank" rel="noopener"><img src="img/gui-vargas.jpg" width="50" height="50" alt=""><span><b>Gui Vargas</b><small>@guivargasgv</small></span><em>Seguir</em></a>
+  <div class="passo" id="passoPix"><img id="qr" src="img/pix.png" width="150" height="150" alt="QR Code do Pix"><div><span><b>Pix de qualquer valor</b><small>Leia o QR Code com o celular ou copie o código.</small></span><button type="button" id="copiar">Copiar código Pix</button><button type="button" id="li">Já li o QR Code</button></div></div>
+  <a class="bt" id="libera" role="button" aria-disabled="true">Faltam 3 passos</a>
+  <p id="falaPasso" role="status" hidden></p>
+</form></dialog>
 <script src="img/camerinha.js?v=2"></script>
 <script>
 {
@@ -160,6 +180,16 @@ const ua=navigator.userAgent,av=$('aviso');if(/Android|iPhone|iPad/.test(ua)||(/
 /* abas: navegador, Mac, Windows */
 const abas=[...document.querySelectorAll('#abas button')],aba=i=>abas.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;$(b.getAttribute('aria-controls')).hidden=j!==i});
 abas.forEach((b,i)=>{b.onclick=()=>aba(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+abas.length)%abas.length;aba(n);abas[n].focus()}}});
+/* três passos e 10 segundos antes de liberar; quem já fez passa direto neste navegador */
+const PIX='00020126580014BR.GOV.BCB.PIX0136b5f4937d-ae24-4993-8478-c84437d53fea5204000053039865802BR5925LUIZ GUILHERME VARGAS DA 6009SAO PAULO610805409000622405204pGizW7Gras3DPZn0gql630424F0',ESPERA=10,jan=$('passos'),lib=$('libera'),itens=[...jan.querySelectorAll('.passo')];let alvo=null,relogio=0;
+const guarda=v=>{try{if(v)localStorage.setItem('animatePassos','1');return localStorage.getItem('animatePassos')}catch{return null}};
+const conta=()=>{const f=itens.filter(i=>!i.classList.contains('ok')).length;if(f){lib.textContent=f>1?`Faltam ${f} passos`:'Falta 1 passo';return}if(relogio||lib.href)return;const fim=Date.now()+ESPERA*1000,tic=()=>{const s=Math.ceil((fim-Date.now())/1000);if(s>0){lib.textContent=`Liberando em ${s} s`;return}clearInterval(relogio);relogio=0;lib.href=alvo.href;lib.removeAttribute('role');lib.setAttribute('aria-disabled','false');lib.textContent=alvo.dataset.libera;$('falaPasso').hidden=false;$('falaPasso').textContent='Liberado. Obrigado pelo apoio!';guarda(true)};relogio=setInterval(tic,200);tic()};
+const feito=(i,t)=>{i.classList.add('ok');const e=i.querySelector('em');if(e)e.textContent=t;conta()};
+itens.slice(0,2).forEach(i=>i.addEventListener('click',()=>feito(i,'Aberto')));
+$('copiar').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(PIX)}catch{const c=document.createElement('textarea');c.value=PIX;jan.append(c);c.select();ok=document.execCommand('copy');c.remove()}$('copiar').textContent=ok?'Código copiado':'Não deu para copiar';if(ok)feito(itens[2])};
+$('li').onclick=()=>{$('li').textContent='Certo';feito(itens[2])};
+document.querySelectorAll('[data-libera]').forEach(b=>b.addEventListener('click',e=>{if(guarda())return;e.preventDefault();alvo=b;if(lib.href){lib.href=b.href;lib.textContent=b.dataset.libera}conta();jan.showModal()}));
+lib.addEventListener('click',()=>{if(lib.href)setTimeout(()=>jan.close(),300)});jan.addEventListener('click',e=>{if(e.target===jan)jan.close()});
 $('manda').onclick=async()=>{const url='https://guivargasgv.github.io/tantools/animate.html';
   if(navigator.share)try{await navigator.share({title:'TanTools Animate',url});return}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);$('manda').textContent='Link copiado'}catch{av.textContent='Abra no computador: guivargasgv.github.io/tantools/animate.html'}};
